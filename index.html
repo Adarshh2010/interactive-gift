@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>For Mahi 🌸 | An Eternal Love Story</title>
+  <meta name="description" content="Put your earphones on... A universe made just for you, Mahi.">
+  <meta name="theme-color" content="#ff8fab">
+
+  <!-- Open Graph & Social Preview Cards (WhatsApp, Snapchat, iMessage) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="For Mahi 💕 | Made Just For You">
+  <meta property="og:description" content="Put your earphones on... A special story made with all my love ✨">
+  <meta property="og:image" content="assets/mahi/couple_date.jpg">
+
+  <!-- Cute Friendly Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Fullscreen Particle & Petal Physics Canvas -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Device Frame for Desktop View / Seamless Fullscreen on Mobile -->
+  <div class="phone-wrapper">
+    <main class="app-viewport" id="app">
+
+      <!-- Top Navigation Header -->
+      <header class="top-nav">
+        <div class="nav-brand">
+          <span class="heart-pulse-icon">💖</span>
+          <span class="brand-text">For My <span class="nickname-pill" id="header-nickname">Princess</span></span>
+        </div>
+
+        <div class="nav-actions">
+          <!-- Audio BGM Pill & Playlist Launcher -->
+          <button class="music-pill-btn" id="audio-toggle" aria-label="Play or Pause Song">
+            <span class="vinyl-disc-mini" id="header-disc">💿</span>
+            <div class="music-pill-text">
+              <span class="audio-song-name" id="header-song-title">Apna Bana Le</span>
+              <span class="audio-artist-sub" id="header-song-artist">Arijit Singh</span>
+            </div>
+            <div class="sound-wave" id="sound-wave">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </button>
+          <button class="icon-btn playlist-btn" id="btn-open-jukebox" title="Open Secret Mixtape"
+            aria-label="Open Secret Mixtape">
+            <span>🎶</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Chapter Progress Tracker -->
+      <div class="chapter-tracker">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-bar"></div>
+        </div>
+        <div class="chapter-label">
+          <span class="chapter-num" id="chapter-num">Chapter 1 of 6</span>
+          <span class="chapter-title" id="chapter-title">The Cosmic Odds</span>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- CHAPTER 1: THE COSMIC ODDS (8 Billion to 1) 🌌 -->
+      <!-- ============================================== -->
+      <section class="chapter-screen active" id="chapter-1">
+        <div class="cosmic-content">
+          <div class="badge-pill">🌌 Destiny & Numbers</div>
+
+          <div class="cosmic-visual-container">
+            <div class="cosmic-globe-glow"></div>
+            <img src="assets/cosmic.jpg" alt="Earth in deep space" class="cosmic-img" id="cosmic-img">
+
+            <div class="stardust-ring"></div>
+            <!-- Two orbiting celestial stars that collide -->
+            <div class="celestial-star star-a" id="star-a">✨</div>
+            <div class="celestial-star star-b" id="star-b">💫</div>
+            <div class="collision-heart" id="collision-heart">💖</div>
+          </div>
+
+          <div class="counter-card">
+            <div class="counter-label">Humans on Planet Earth</div>
+            <div class="odometer-number" id="human-counter">0</div>
+            <div class="counter-sub">195 Countries • Infinite Timelines</div>
+          </div>
+
+          <div class="story-copy" id="cosmic-story">
+            <p class="fade-line">In a universe with over 2 trillion galaxies...</p>
+            <p class="fade-line bold-highlight">The odds of two souls crossing paths were 1 in 8,000,000,000.</p>
+            <p class="fade-line emotional-punch">Yet somehow, the universe guided me straight to you, <strong
+                id="story-name">Mahi</strong>.</p>
+          </div>
+
+          <div class="action-dock">
+            <button class="action-btn primary-btn pulse-anim" id="btn-chapter-1">
+              <span>Connect Our Destiny</span>
+              <span class="btn-icon">💫</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- ============================================== -->
+      <!-- CHAPTER 2: MAHI'S LIVING FLOWER GARDEN 🌸      -->
+      <!-- ============================================== -->
+      <section class="chapter-screen" id="chapter-2">
+        <div class="garden-content">
+          <div class="badge-pill">🌸 Forever Bloom</div>
+
+          <h2 class="screen-title">The Garden That Lives Forever</h2>
+          <p class="screen-subtitle">"Real flowers wilt, but you deserve an entire garden that lives forever..."</p>
+
+          <!-- Sleek, High-Performance Garden Meadow Stage -->
+          <div class="botanical-garden-stage" id="garden-stage">
+            <div class="garden-sky-soft"></div>
+
+            <!-- The 5 Botanical Flowers -->
+            <div class="botanical-bed" id="botanical-bed">
+              <!-- Flowers injected dynamically via app.js -->
+            </div>
+
+            <!-- Rolling Green Meadow Ground -->
+            <div class="garden-grass-ground">
+              <div class="grass-wave"></div>
+            </div>
+          </div>
+
+          <!-- Active Flower Reason Confession Card -->
+          <div class="garden-reason-card" id="reason-toast">
+            <div class="reason-card-header">
+              <span class="reason-flower-name" id="toast-title">Tap Any Flower Above 🌸</span>
+              <span class="reason-bloom-pill" id="toast-bloom-tag">Blooms: <strong
+                  id="garden-bloom-count">0</strong>/5</span>
+            </div>
+            <p class="reason-card-text" id="toast-msg">Each flower holds one little reason why you are my whole world...
+            </p>
+          </div>
+
+          <div class="action-dock">
+            <button class="action-btn primary-btn" id="btn-chapter-2">
+              <span class="btn-text">🌸 Tap A Flower To Bloom ✨</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- CHAPTER 3: OUR DAYS & MEMORY POLAROID 📸      -->
+      <!-- ============================================== -->
+      <section class="chapter-screen" id="chapter-3">
+        <div class="memory-content">
+          <div class="badge-pill">⏳ Forever Counted</div>
+
+          <h2 class="screen-title">Every Second With You</h2>
+          <p class="screen-subtitle">Since the most magical day: <strong class="date-highlight">August 8, 2026</strong>
+          </p>
+
+          <!-- Live Relationship Counter -->
+          <div class="time-counter-deck">
+            <div class="time-block">
+              <span class="time-val" id="count-days">0</span>
+              <span class="time-unit">Days</span>
+            </div>
+            <div class="time-sep">:</div>
+            <div class="time-block">
+              <span class="time-val" id="count-hours">00</span>
+              <span class="time-unit">Hours</span>
+            </div>
+            <div class="time-sep">:</div>
+            <div class="time-block">
+              <span class="time-val" id="count-mins">00</span>
+              <span class="time-unit">Mins</span>
+            </div>
+            <div class="time-sep">:</div>
+            <div class="time-block">
+              <span class="time-val" id="count-secs">00</span>
+              <span class="time-unit">Secs</span>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Flip Polaroid Album -->
+          <div class="polaroid-album-container">
+            <div class="polaroid-wrapper" id="polaroid-card">
+              <div class="polaroid-inner">
+                <!-- Front Side -->
+                <div class="polaroid-face polaroid-front">
+                  <div class="tape-sticker"></div>
+                  <div class="photo-frame">
+                    <img src="assets/mahi/couple_date.jpg" alt="Mahi & Her Person" class="polaroid-photo"
+                      id="polaroid-img">
+                  </div>
+                  <div class="polaroid-caption">
+                    <span class="caption-handwritten" id="polaroid-caption">Our Happiest Chapter ✨</span>
+                    <span class="caption-date" id="polaroid-date">08 • 08 • 2026</span>
+                  </div>
+                  <div class="flip-pill-hint">👆 Tap photo to flip for secret note</div>
+                </div>
+
+                <!-- Back Side -->
+                <div class="polaroid-face polaroid-back">
+                  <div class="postage-stamp">💌</div>
+                  <div class="handwritten-note">
+                    <p class="script-title" id="script-title">To my marsh,</p>
+                    <p class="script-body" id="script-note">
+                      "Every second with you is my new favorite second, marsh. You make the whole world feel soft and
+                      magical."
+                    </p>
+                    <p class="script-sign">— Forever Yours ❤️</p>
+                  </div>
+                  <div class="flip-pill-hint">👆 Tap to flip back to photo</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Polaroid Photo Switcher Nav -->
+            <div class="polaroid-controls">
+              <button class="nav-arrow-btn" id="btn-prev-photo" aria-label="Previous Memory">‹</button>
+              <div class="photo-dots" id="photo-dots">
+                <!-- Dots populated by JS -->
+              </div>
+              <button class="nav-arrow-btn" id="btn-next-photo" aria-label="Next Memory">›</button>
+            </div>
+          </div>
+
+          <div class="action-dock">
+            <button class="action-btn primary-btn" id="btn-chapter-3">
+              <span>A Little Secret For You 🤫</span>
+              <span class="btn-icon">✨</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- ============================================== -->
+      <!-- CHAPTER 4: MAHI'S ROMANTIC LOVE CAPSULE GACHAPON 🔮 -->
+      <!-- ============================================== -->
+      <section class="chapter-screen" id="chapter-4">
+        <div class="gachapon-content">
+          <div class="badge-pill">🔮 Love Capsule Machine</div>
+
+          <h2 class="screen-title">Mahi's Heart Gachapon</h2>
+          <p class="screen-subtitle">Turn the heart crank to dispense 4 secrets I've kept in my heart...</p>
+
+          <!-- The Vintage Pastel Gachapon Machine -->
+          <div class="gachapon-machine">
+            <!-- Glass Dome with Floating Capsules -->
+            <div class="gachapon-dome">
+              <div class="capsule-globe" id="capsule-globe">
+                <div class="globe-capsule c-pink" id="capsule-visual-0">💖</div>
+                <div class="globe-capsule c-lavender" id="capsule-visual-1">🌸</div>
+                <div class="globe-capsule c-peach" id="capsule-visual-2">✨</div>
+                <div class="globe-capsule c-sky" id="capsule-visual-3">👑</div>
+                <div class="globe-capsule c-gold" id="capsule-visual-4">🎀</div>
+              </div>
+              <div class="dome-shine"></div>
+            </div>
+
+            <!-- Machine Base with Heart Crank & Chute -->
+            <div class="gachapon-base">
+              <!-- Animated Turnable Heart Crank -->
+              <div class="crank-container">
+                <button class="crank-handle-btn" id="btn-crank-turn" aria-label="Turn Crank for Love Capsule">
+                  <div class="crank-dial" id="crank-dial">
+                    <span class="crank-icon">🗝️</span>
+                  </div>
+                </button>
+                <div class="crank-label-tag">👆 Turn Crank</div>
+              </div>
+
+              <!-- Dispenser Chute & Tray -->
+              <div class="dispenser-unit">
+                <div class="dispenser-tray" id="dispenser-tray">
+                  <!-- Dropped capsule appears here -->
+                  <div class="ready-capsule hidden" id="dispensed-capsule">
+                    <span class="capsule-drop-icon" id="drop-icon">💖</span>
+                    <span class="capsule-tap-prompt">Tap to Open ✨</span>
+                  </div>
+                  <div class="tray-cushion"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collection Shelf: 4 cute slots representing collected secrets -->
+          <div class="collection-shelf-card">
+            <div class="shelf-header">
+              <span class="shelf-title">Mahi's Unlocked Treasures:</span>
+              <span class="shelf-counter" id="capsules-count">0 / 4</span>
+            </div>
+            <div class="shelf-slots" id="shelf-slots">
+              <div class="shelf-slot" id="slot-0"><span class="slot-token">?</span></div>
+              <div class="shelf-slot" id="slot-1"><span class="slot-token">?</span></div>
+              <div class="shelf-slot" id="slot-2"><span class="slot-token">?</span></div>
+              <div class="shelf-slot" id="slot-3"><span class="slot-token">?</span></div>
+            </div>
+          </div>
+
+          <!-- Revealing Secret Note Card Modal -->
+          <div class="capsule-reveal-modal" id="capsule-reveal-modal">
+            <div class="capsule-reveal-card">
+              <div class="card-confetti-sparkle">✨ 💖 ✨</div>
+              <span class="capsule-number-badge" id="modal-capsule-badge">LOVE CAPSULE #1</span>
+              <h3 class="card-secret-title" id="modal-secret-title">Your smile gets me high</h3>
+              <p class="card-secret-body" id="modal-secret-desc">Description text...</p>
+              <div class="card-footer-pill">Collected in Mahi's Heart 🌸</div>
+              <button class="modal-collect-btn" id="btn-close-capsule">Keep In My Heart 💕</button>
+            </div>
+          </div>
+
+          <div class="action-dock">
+            <button class="action-btn primary-btn" id="btn-chapter-4">
+              <span class="btn-text">Turn Crank to Unlock Secrets (0/4) ✨</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- CHAPTER 5: THE PLAYFUL RUNAWAY QUESTION 🏃‍♀️💨  -->
+      <!-- ============================================== -->
+      <section class="chapter-screen" id="chapter-5">
+        <div class="playful-content">
+          <div class="badge-pill royal-pill">🤫 One Quick Question</div>
+
+          <div class="couple-peek-card">
+            <div class="avatar-ring">
+              <img src="assets/mahi/mahi_smile_bow.jpg" alt="Mahi" class="avatar-img">
+            </div>
+            <div class="speech-bubble" id="playful-bubble">
+              "Psst... one super important question, marsh!"
+            </div>
+          </div>
+
+          <h2 class="question-headline">
+            Will you stay this cute and be mine forever & ever? 💖
+          </h2>
+
+          <div class="runaway-arena" id="runaway-arena">
+            <button class="action-btn yes-choice-btn" id="btn-yes">
+              <span>YES, ALWAYS! 🥰</span>
+              <span class="heart-burst-badge">1000%</span>
+            </button>
+
+            <button class="action-btn no-runaway-btn" id="btn-no">
+              <span>Nope 😜</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- CHAPTER 6: GRAND FINALE LOVE LETTER 💌         -->
+      <!-- ============================================== -->
+      <section class="chapter-screen" id="chapter-6">
+        <div class="finale-content">
+          <div class="grand-badge">👑 For My Forever Girl</div>
+
+          <div class="celebration-ribbon">
+            <span>🎉 She Said Yes! 🎉</span>
+          </div>
+
+          <!-- Emotional Parchment Love Letter -->
+          <article class="parchment-letter" id="parchment-letter">
+            <div class="wax-seal">💌</div>
+            <header class="letter-header">
+              <!-- Framed Portrait inside letter -->
+              <div class="letter-portrait-container">
+                <img src="assets/mahi/couple_date.jpg" alt="Our Story" class="letter-portrait-img">
+                <div class="portrait-caption">My heartbeat • Est. 08.08.2026 ♾️</div>
+              </div>
+
+              <h1 class="letter-greeting" id="letter-greeting">My Dearest Mahi,</h1>
+              <div class="nickname-tags" id="nickname-tags">
+                <!-- populated by config -->
+              </div>
+            </header>
+
+            <div class="letter-body" id="letter-body">
+              <!-- Paragraphs populated by config -->
+            </div>
+
+            <!-- Beautifully Crafted Handwritten Romantic Verse at bottom of Letter -->
+            <div class="letter-poetic-coda">
+              <p class="coda-hindi-verse">“ तू बन जा गली बनारस की, मैं शाम तलक भटकूँ तुझमें...”</p>
+              <p class="coda-english-sub">Just like the eternal lanes of Banaras, my soul will spend every lifetime
+                wandering happily inside you🫶🏻.</p>
+            </div>
+
+            <footer class="letter-footer">
+              <p class="closing-text">With every beat of my heart,</p>
+              <div class="signature-block">
+                <span class="sign-name">Your Adarsh</span>
+                <span class="sign-heart">❤️</span>
+              </div>
+              <div class="anniversary-stamp">August 8, 2026 ♾️</div>
+            </footer>
+          </article>
+
+          <!-- Finale Actions: Only Two Options (Talk to Me -> Snapchat, and Restart From Beginning) -->
+          <div class="finale-actions-dock">
+            <!-- Option 1: Talk to Me (Redirects directly to Snapchat) -->
+            <button class="action-btn finale-btn talk-snapchat-btn pulse-anim" id="btn-talk-snapchat"
+              aria-label="Talk to me">
+              <div class="snap-icon-bubble">👻</div>
+              <div class="finale-btn-meta">
+                <span class="btn-title">Talk to Me 💬 💕</span>
+                <span class="btn-caption"> I'm always right here for you</span>
+              </div>
+              <span class="btn-arrow">✨</span>
+            </button>
+
+            <!-- Option 2: Restart from Beginning -->
+            <button class="action-btn finale-btn replay-beginning-btn" id="btn-replay"
+              aria-label="Relive from the beginning">
+              <span class="replay-btn-icon">🔄</span>
+              <div class="finale-btn-meta">
+                <span class="btn-title">Restart From The Beginning</span>
+                <span class="btn-caption">Relive every moment from Chapter 1 🌸</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- 🎶 SECRET LOVE MIXTAPE MODAL                  -->
+      <!-- ============================================== -->
+      <div class="jukebox-modal-overlay" id="jukebox-modal">
+        <div class="jukebox-sheet">
+          <div class="jukebox-header">
+            <div class="jukebox-title-group">
+              <span class="jukebox-badge">✨ FOR MAHI</span>
+              <h3 class="jukebox-title">Secret Love Mixtape</h3>
+            </div>
+            <button class="modal-close-btn" id="btn-close-jukebox" aria-label="Close Jukebox">✕</button>
+          </div>
+
+          <!-- Mini Vinyl Record Turntable Animation -->
+          <div class="turntable-card">
+            <div class="vinyl-disc" id="modal-vinyl-disc">
+              <div class="vinyl-groove"></div>
+              <div class="vinyl-center-label">
+                <span class="vinyl-heart-icon">💖</span>
+              </div>
+            </div>
+            <div class="track-playing-meta">
+              <span class="now-playing-tag">PLAYING FOR MAHI</span>
+              <h4 class="meta-track-title" id="meta-track-title">When My Soul Chose Yours</h4>
+              <p class="meta-artist-name" id="meta-artist-name">Whispering what my heart feels for you...</p>
+            </div>
+          </div>
+
+          <!-- Playback Controls -->
+          <div class="player-controls">
+            <button class="player-ctrl-btn" id="btn-prev-track" title="Previous Song">⏮️</button>
+            <button class="player-play-btn" id="btn-modal-play" title="Play / Pause">
+              <span id="modal-play-icon">▶️</span>
+            </button>
+            <button class="player-ctrl-btn" id="btn-next-track" title="Next Song">⏭️</button>
+          </div>
+
+          <!-- Playlist Items -->
+          <div class="jukebox-playlist-container">
+            <div class="playlist-label">Secret Melodies Dedicated To You:</div>
+            <div class="playlist-items" id="playlist-items">
+              <!-- Dynamically populated by app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Floating Audio Invitation Banner (Shown only if browser blocks unmuted autoplay until first touch) -->
+      <div class="audio-start-banner hidden" id="audio-start-banner" role="button" aria-label="Tap to play our song">
+        <span class="banner-disc">💿</span>
+        <span class="banner-text">Tap anywhere to play our song</span>
+        <span class="banner-heart">✨</span>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Audio, Logic & Particles Scripts -->
+  <script src="config.js"></script>
+  <script src="audio.js"></script>
+  <script src="particles.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

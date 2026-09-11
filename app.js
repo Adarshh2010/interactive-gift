@@ -10,6 +10,46 @@ document.addEventListener('DOMContentLoaded', () => {
     window.particleEngine.init('fx-canvas');
   }
 
+  // 📳 Mobile Haptic Feedback Helper (Safe with feature detection)
+  function triggerHaptic(type = 'light') {
+    try {
+      if ('vibrate' in navigator && typeof navigator.vibrate === 'function') {
+        switch (type) {
+          case 'tick':
+          case 'light':
+            navigator.vibrate(15);
+            break;
+          case 'medium':
+            navigator.vibrate([25, 35, 25]);
+            break;
+          case 'dodge':
+            // Playful micro-buzz when button escapes
+            navigator.vibrate([12, 20, 12]);
+            break;
+          case 'heartbeat':
+            // Real physical double-heartbeat: lub-dub... lub-dub!
+            navigator.vibrate([60, 80, 60, 160, 70, 90, 70]);
+            break;
+          case 'celebrate':
+            navigator.vibrate([35, 50, 35, 70, 50]);
+            break;
+          default:
+            navigator.vibrate(15);
+        }
+      }
+    } catch (e) { }
+  }
+
+  // 💖 Cute Tab Title Magic when switching apps
+  const originalTitle = document.title;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      document.title = "Come back, I miss you";
+    } else {
+      document.title = originalTitle;
+    }
+  });
+
   // App State
   let currentChapter = 1;
   const totalChapters = 6;
@@ -222,6 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (currentChapter === 4) initLoveCapsuleGachapon();
       if (currentChapter === 6) onReachFinale();
 
+      triggerHaptic('light');
       if (window.soundEngine) window.soundEngine.playPop();
     }
   }
@@ -259,6 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Connect stars action
     btn1.addEventListener('click', () => {
+      triggerHaptic('medium');
       if (window.soundEngine) window.soundEngine.playCosmicSwoosh();
 
       // Star collision animation
@@ -638,6 +680,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       isCrankTurning = true;
+      triggerHaptic('tick');
       if (crankDial) crankDial.classList.add('turning');
       if (capsuleGlobe) capsuleGlobe.classList.add('jumbling');
 
@@ -652,6 +695,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Dispense capsule into tray
         hasCapsuleWaiting = true;
+        triggerHaptic('medium');
         const currentIcon = capsuleIcons[unlockedCount % capsuleIcons.length];
         if (dropIcon) dropIcon.textContent = currentIcon;
         if (dispensedCapsule) dispensedCapsule.classList.remove('hidden');
@@ -671,6 +715,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dispensedCapsule.addEventListener('click', () => {
         if (!hasCapsuleWaiting) return;
         hasCapsuleWaiting = false;
+        triggerHaptic('medium');
         dispensedCapsule.classList.add('hidden');
 
         const secret = secrets[unlockedCount];
@@ -760,6 +805,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e) e.preventDefault();
       runawayAttempts++;
 
+      triggerHaptic('dodge');
       if (window.soundEngine) window.soundEngine.playPop();
 
       if (arena && btnNo) {
@@ -799,6 +845,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e) e.preventDefault();
       if (yesClicked) return;
       yesClicked = true;
+
+      // Real physical double-heartbeat vibration on mobile!
+      triggerHaptic('heartbeat');
 
       try {
         if (window.soundEngine) {
@@ -864,7 +913,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.soundEngine.startBgm().then(() => {
           hideBanner();
           cleanupListeners();
-        }).catch(() => {});
+        }).catch(() => { });
       } else {
         hideBanner();
         cleanupListeners();
@@ -910,7 +959,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const bodyEl = document.getElementById('letter-body');
 
     if (greetingEl) greetingEl.textContent = CONFIG.loveLetter.greeting;
-    
+
     if (tagsContainer) {
       tagsContainer.innerHTML = '';
       CONFIG.nicknames.forEach(tag => {
@@ -937,6 +986,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const snapBtn = document.getElementById('btn-talk-snapchat');
       if (snapBtn) {
         snapBtn.addEventListener('click', () => {
+          triggerHaptic('celebrate');
           if (window.soundEngine) window.soundEngine.playCheer();
           if (window.particleEngine) {
             const rect = snapBtn.getBoundingClientRect();
@@ -965,6 +1015,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const replayBtn = document.getElementById('btn-replay');
       if (replayBtn) {
         replayBtn.addEventListener('click', () => {
+          triggerHaptic('light');
           if (window.soundEngine) window.soundEngine.playPop();
           if (window.particleEngine) {
             window.particleEngine.burstConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 35);

@@ -905,18 +905,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // ============================================================
   let finaleInitialized = false;
   function onReachFinale() {
-    // Play "Tere Sang Yaara" by Atif Aslam specifically on the final love letter page
-    if (window.soundEngine && window.soundEngine.playlist) {
-      const yaaraIdx = window.soundEngine.playlist.findIndex(t => 
-        (t.songName && t.songName.toLowerCase().includes('tere sang yaara')) ||
-        (t.title && t.title.toLowerCase().includes('tere sang yaara')) ||
-        (t.src && t.src.includes('tere_sang_yaara'))
-      );
-      if (yaaraIdx !== -1 && window.soundEngine.currentIndex !== yaaraIdx) {
-        window.soundEngine.playTrack(yaaraIdx);
-      }
-    }
-
     const greetingEl = document.getElementById('letter-greeting');
     const tagsContainer = document.getElementById('nickname-tags');
     const bodyEl = document.getElementById('letter-body');

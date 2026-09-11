@@ -67,8 +67,8 @@ class RomanticAudioEngine {
     this.isMuted = false;
     this.listeners = [];
 
-    // Snippet duration: changes every 18 seconds (within 15-20s window)
-    this.snippetDuration = 18;
+    // Snippet duration: changes every 30 seconds
+    this.snippetDuration = 30;
     this.rotateTimer = null;
     this.isFading = false;
 
@@ -80,18 +80,18 @@ class RomanticAudioEngine {
       this.nextTrack();
     });
 
-    // Auto rotate every 15-20 seconds with soft fade
+    // Auto rotate every 30 seconds with soft fade
     this.audioEl.addEventListener('timeupdate', () => {
       if (!this.isPlaying) return;
       const t = this.audioEl.currentTime;
 
-      // Soft fade in the last 1.8 seconds (from 16.2s to 18s)
-      if (t >= this.snippetDuration - 1.8 && t < this.snippetDuration) {
+      // Soft fade in the last 2 seconds (from 28s to 30s)
+      if (t >= this.snippetDuration - 2.0 && t < this.snippetDuration) {
         const remaining = this.snippetDuration - t;
-        this.audioEl.volume = Math.max(0.08, 0.8 * (remaining / 1.8));
+        this.audioEl.volume = Math.max(0.08, 0.8 * (remaining / 2.0));
       }
 
-      // Transition smoothly to next track at 18 seconds
+      // Transition smoothly to next track at 30 seconds
       if (t >= this.snippetDuration && !this.isFading) {
         this.isFading = true;
         this.nextTrack();

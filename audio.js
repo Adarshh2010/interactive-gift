@@ -67,8 +67,8 @@ class RomanticAudioEngine {
     this.isMuted = false;
     this.listeners = [];
 
-    // Snippet duration: changes every 30 seconds
-    this.snippetDuration = 30;
+    // Full duration: each song plays its full 40-42 seconds for peaceful reading
+    this.snippetDuration = 42;
     this.rotateTimer = null;
     this.isFading = false;
     this.loopCount = 0;
@@ -82,20 +82,20 @@ class RomanticAudioEngine {
       this.nextTrack();
     });
 
-    // Auto rotate every 30 seconds with soft fade
+    // Auto rotate after 40-42 seconds with soft fade in last 2.5s
     this.audioEl.addEventListener('timeupdate', () => {
       if (!this.isPlaying) return;
-      const offset = this.startOffset || 0;
-      const elapsed = Math.max(0, this.audioEl.currentTime - offset);
+      const targetDur = (this.audioEl.duration && this.audioEl.duration > 20) ? this.audioEl.duration : this.snippetDuration;
+      const t = this.audioEl.currentTime;
 
-      // Soft fade in the last 2 seconds (from 28s to 30s)
-      if (elapsed >= this.snippetDuration - 2.0 && elapsed < this.snippetDuration) {
-        const remaining = this.snippetDuration - elapsed;
-        this.audioEl.volume = Math.max(0.08, 0.8 * (remaining / 2.0));
+      // Soft fade in the last 2.5 seconds
+      if (t >= targetDur - 2.5 && t < targetDur) {
+        const remaining = targetDur - t;
+        this.audioEl.volume = Math.max(0.06, 0.8 * (remaining / 2.5));
       }
 
-      // Transition smoothly to next track after 30 seconds
-      if (elapsed >= this.snippetDuration && !this.isFading) {
+      // Transition smoothly to next track when duration finishes
+      if (t >= targetDur - 0.2 && !this.isFading) {
         this.isFading = true;
         this.nextTrack();
       }
@@ -125,13 +125,14 @@ class RomanticAudioEngine {
 
   scheduleRotateBackup() {
     this.clearRotateBackup();
+    const targetDur = (this.audioEl.duration && this.audioEl.duration > 20) ? this.audioEl.duration : this.snippetDuration;
     // Safety fallback timer if timeupdate is throttled by mobile backgrounding
     this.rotateTimer = setTimeout(() => {
       if (this.isPlaying && !this.isFading) {
         this.isFading = true;
         this.nextTrack();
       }
-    }, (this.snippetDuration + 0.5) * 1000);
+    }, (targetDur + 0.8) * 1000);
   }
 
   clearRotateBackup() {
@@ -240,13 +241,11 @@ class RomanticAudioEngine {
     this.isFading = false;
     let nextIdx = this.currentIndex + 1;
     if (nextIdx >= this.playlist.length) {
-      // Loop back to start after Admirin' You
+      // Seamlessly loop back to start after Admirin' You
       nextIdx = 0;
       this.loopCount++;
     }
-    // Start from starting again with new part (chorus climax) on repeat
-    const offset = (this.loopCount % 2 === 1) ? 10 : 0;
-    this.playTrack(nextIdx, offset);
+    this.playTrack(nextIdx, 0);
   }
 
   prevTrack() {

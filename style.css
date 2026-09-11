@@ -2038,17 +2038,19 @@ html, body {
 .snap-icon-bubble {
   width: 44px;
   height: 44px;
-  background: #fffc00;
-  color: #000;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   flex-shrink: 0;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-  border: 2px solid #fff;
+  box-shadow: 0 4px 14px rgba(255, 77, 109, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.85);
   animation: snapBounce 2.5s infinite ease-in-out;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 @keyframes snapBounce {

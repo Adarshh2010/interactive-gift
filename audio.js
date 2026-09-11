@@ -71,6 +71,8 @@ class RomanticAudioEngine {
     this.snippetDuration = 30;
     this.rotateTimer = null;
     this.isFading = false;
+    this.loopCount = 0;
+    this.startOffset = 0;
 
     // Audio element setup
     this.audioEl.preload = 'auto';
@@ -83,16 +85,17 @@ class RomanticAudioEngine {
     // Auto rotate every 30 seconds with soft fade
     this.audioEl.addEventListener('timeupdate', () => {
       if (!this.isPlaying) return;
-      const t = this.audioEl.currentTime;
+      const offset = this.startOffset || 0;
+      const elapsed = Math.max(0, this.audioEl.currentTime - offset);
 
       // Soft fade in the last 2 seconds (from 28s to 30s)
-      if (t >= this.snippetDuration - 2.0 && t < this.snippetDuration) {
-        const remaining = this.snippetDuration - t;
+      if (elapsed >= this.snippetDuration - 2.0 && elapsed < this.snippetDuration) {
+        const remaining = this.snippetDuration - elapsed;
         this.audioEl.volume = Math.max(0.08, 0.8 * (remaining / 2.0));
       }
 
-      // Transition smoothly to next track at 30 seconds
-      if (t >= this.snippetDuration && !this.isFading) {
+      // Transition smoothly to next track after 30 seconds
+      if (elapsed >= this.snippetDuration && !this.isFading) {
         this.isFading = true;
         this.nextTrack();
       }
@@ -154,12 +157,12 @@ class RomanticAudioEngine {
     return this.playlist[this.currentIndex] || this.playlist[0];
   }
 
-  playTrack(index) {
+  playTrack(index, startOffset = 0) {
     if (index < 0 || index >= this.playlist.length) return;
     this.currentIndex = index;
     const track = this.playlist[this.currentIndex];
+    this.startOffset = startOffset;
     this.audioEl.src = track.src;
-    this.audioEl.currentTime = 0;
     this.audioEl.volume = 0.8;
     this.isFading = false;
     this.init();
@@ -167,8 +170,18 @@ class RomanticAudioEngine {
     this.clearRotateBackup();
     this.notifyState();
 
+    const applyOffset = () => {
+      if (this.startOffset > 0) {
+        try {
+          this.audioEl.currentTime = this.startOffset;
+        } catch (e) {}
+      }
+    };
+    this.audioEl.addEventListener('loadedmetadata', applyOffset, { once: true });
+
     return this.audioEl.play().then(() => {
       this.isPlaying = true;
+      applyOffset();
       this.scheduleRotateBackup();
       this.notifyState();
     }).catch(err => {
@@ -225,15 +238,22 @@ class RomanticAudioEngine {
   nextTrack() {
     this.clearRotateBackup();
     this.isFading = false;
-    const nextIdx = (this.currentIndex + 1) % this.playlist.length;
-    this.playTrack(nextIdx);
+    let nextIdx = this.currentIndex + 1;
+    if (nextIdx >= this.playlist.length) {
+      // Loop back to start after Admirin' You
+      nextIdx = 0;
+      this.loopCount++;
+    }
+    // Start from starting again with new part (chorus climax) on repeat
+    const offset = (this.loopCount % 2 === 1) ? 10 : 0;
+    this.playTrack(nextIdx, offset);
   }
 
   prevTrack() {
     this.clearRotateBackup();
     this.isFading = false;
     const prevIdx = (this.currentIndex - 1 + this.playlist.length) % this.playlist.length;
-    this.playTrack(prevIdx);
+    this.playTrack(prevIdx, 0);
   }
 
   onStateChange(fn) {

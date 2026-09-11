@@ -45,17 +45,40 @@ class ParticleEngine {
 
   bindTouchTrails() {
     let lastTrailTime = 0;
+
+    // Continuous drag / swipe trail
     const handleMove = (x, y) => {
       const now = performance.now();
-      // Throttle trail spawning to at most once every 45ms to eliminate any CPU lag
-      if (now - lastTrailTime < 45) return;
+      if (now - lastTrailTime < 32) return;
       lastTrailTime = now;
-      if (this.particles.length < 35) {
-        this.particles.push(this.createTouchParticle(x, y));
+      if (this.particles.length < 60) {
+        this.spawnFingertipTrail(x, y, 1);
       }
     };
 
-    window.addEventListener('pointermove', (e) => handleMove(e.clientX, e.clientY), { passive: true });
+    // Tap burst: 4-5 particles float up directly from touch point
+    const handleTap = (x, y) => {
+      if (this.particles.length < 65) {
+        this.spawnFingertipTrail(x, y, 4);
+      }
+    };
+
+    window.addEventListener('pointerdown', (e) => {
+      handleTap(e.clientX, e.clientY);
+    }, { passive: true });
+
+    window.addEventListener('pointermove', (e) => {
+      if (e.buttons > 0 || e.pointerType === 'touch') {
+        handleMove(e.clientX, e.clientY);
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches[0]) {
+        handleTap(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
     window.addEventListener('touchmove', (e) => {
       if (e.touches && e.touches[0]) {
         handleMove(e.touches[0].clientX, e.touches[0].clientY);
@@ -63,23 +86,32 @@ class ParticleEngine {
     }, { passive: true });
   }
 
-  createTouchParticle(x, y) {
-    const angle = Math.random() * Math.PI * 2;
-    const speed = 0.5 + Math.random() * 2.5;
-    const isHeart = Math.random() > 0.4;
-    return {
-      x,
-      y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 0.8,
-      size: isHeart ? 10 + Math.random() * 8 : 3 + Math.random() * 4,
-      alpha: 1,
-      decay: 0.02 + Math.random() * 0.025,
-      color: ['#ff6b9d', '#ff9ebb', '#ffd166', '#ff4d6d', '#f72585'][Math.floor(Math.random() * 5)],
-      isHeart,
-      rotation: Math.random() * Math.PI * 2,
-      vRot: (Math.random() - 0.5) * 0.1
-    };
+  spawnFingertipTrail(x, y, count = 1) {
+    const types = ['heart', 'sparkle', 'dot'];
+    const colors = ['#ff4d6d', '#ff758f', '#ffb3c1', '#ffd166', '#fffdfa', '#f72585', '#ffc2d1'];
+
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 0.6 + Math.random() * 2.2;
+      const type = types[Math.floor(Math.random() * types.length)];
+
+      this.particles.push({
+        type,
+        x: x + (Math.random() - 0.5) * 8,
+        y: y + (Math.random() - 0.5) * 8,
+        vx: Math.cos(angle) * speed * 0.7,
+        vy: -0.9 - Math.random() * 1.8, // gentle upward floating fairy dust!
+        size: type === 'heart' ? (8 + Math.random() * 7) : (type === 'sparkle' ? (8 + Math.random() * 8) : (3 + Math.random() * 4)),
+        alpha: 0.95,
+        decay: 0.016 + Math.random() * 0.018,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.14,
+        oscAmp: 0.8 + Math.random() * 1.2,
+        oscPhase: Math.random() * Math.PI * 2,
+        isHeart: type === 'heart'
+      });
+    }
   }
 
   createPetal(randomY = false) {
@@ -151,6 +183,24 @@ class ParticleEngine {
     ctx.restore();
   }
 
+  drawSparkle(ctx, x, y, size, color, alpha, rotation) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.globalAlpha = Math.max(0, alpha);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    const s = size * 0.9;
+    ctx.moveTo(0, -s);
+    ctx.quadraticCurveTo(0, 0, s, 0);
+    ctx.quadraticCurveTo(0, 0, 0, s);
+    ctx.quadraticCurveTo(0, 0, -s, 0);
+    ctx.quadraticCurveTo(0, 0, 0, -s);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
   drawPetal(ctx, p) {
     ctx.save();
     ctx.translate(p.x, p.y);
@@ -207,12 +257,19 @@ class ParticleEngine {
       }
     }
 
-    // 2. Update Interactive Particles / Confetti
+    // 2. Update Interactive Particles / Confetti / Touch Trails
     for (let i = this.particles.length - 1; i >= 0; i--) {
       const part = this.particles[i];
-      part.x += part.vx;
+      if (part.oscAmp) {
+        part.oscPhase += 0.08;
+        part.x += part.vx + Math.sin(part.oscPhase) * (part.oscAmp * 0.4);
+      } else {
+        part.x += part.vx;
+      }
       part.y += part.vy;
-      part.vy += 0.08; // subtle gravity
+      if (part.vy > 0) {
+        part.vy += 0.06; // confetti falling gravity
+      }
       part.alpha -= part.decay;
       part.rotation += part.vRot;
 
@@ -221,11 +278,13 @@ class ParticleEngine {
         continue;
       }
 
-      if (part.isHeart) {
+      if (part.type === 'sparkle') {
+        this.drawSparkle(this.ctx, part.x, part.y, part.size, part.color, part.alpha, part.rotation);
+      } else if (part.isHeart || part.type === 'heart') {
         this.drawHeart(this.ctx, part.x, part.y, part.size, part.color, part.alpha, part.rotation);
       } else {
         this.ctx.save();
-        this.ctx.globalAlpha = part.alpha;
+        this.ctx.globalAlpha = Math.max(0, part.alpha);
         this.ctx.fillStyle = part.color;
         this.ctx.beginPath();
         this.ctx.arc(part.x, part.y, part.size / 2, 0, Math.PI * 2);

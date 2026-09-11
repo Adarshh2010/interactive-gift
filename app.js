@@ -335,11 +335,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function initChapter2() {
     const stage = document.getElementById('garden-stage');
     const bed = document.getElementById('botanical-bed');
-    const sproutedContainer = document.getElementById('sprouted-flowers-container');
     const toast = document.getElementById('reason-toast');
     const toastTitle = document.getElementById('toast-title');
     const toastMsg = document.getElementById('toast-msg');
-    const toastBloomNum = document.getElementById('toast-bloom-num');
     const bloomCountEl = document.getElementById('garden-bloom-count');
     const nextBtn = document.getElementById('btn-chapter-2');
 
